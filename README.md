@@ -1,4 +1,4 @@
-# zzhuang's Blog
+# zhuang's Blog
 
 极简静态个人博客，基于 [Astro](https://astro.build/) 构建，使用纯 Vanilla CSS 排版，自动通过 GitHub Actions 部署到 `https://zhuang42.github.io`。
 
