@@ -1,0 +1,83 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  estimateReadingTime,
+  formatDate,
+  getPublishedPosts,
+  type BlogPost,
+} from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newerPost: index > 0 ? posts[index - 1] : null,
+      olderPost: index < posts.length - 1 ? posts[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+  newerPost: BlogPost | null;
+  olderPost: BlogPost | null;
+}
+
+const { post, newerPost, olderPost } = Astro.props;
+const { Content } = await render(post);
+const readingTime = estimateReadingTime(post.body);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.summary}
+  type="article"
+  publishedTime={post.data.date}
+>
+  <header class="article-header">
+    <div class="container article-header-inner">
+      <h1 class="article-title">{post.data.title}</h1>
+      <div class="article-meta">
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>
+          {formatDate(post.data.date)}
+        </time>
+        <span aria-hidden="true">&middot;</span>
+        <span>{readingTime}</span>
+      </div>
+      {post.data.summary && <p class="article-summary-lead">{post.data.summary}</p>}
+    </div>
+  </header>
+
+  <article class="container prose">
+    <Content />
+  </article>
+
+  <nav class="container article-nav" aria-label="Article navigation">
+    {(olderPost || newerPost) && (
+      <div class="article-nav-peers">
+        {olderPost && (
+          <div class="article-nav-item prev">
+            <span class="article-nav-label">&larr; Older</span>
+            <a class="article-nav-title" href={`/posts/${olderPost.id}/`}>
+              {olderPost.data.title}
+            </a>
+          </div>
+        )}
+        {newerPost && (
+          <div class="article-nav-item next">
+            <span class="article-nav-label">Newer &rarr;</span>
+            <a class="article-nav-title" href={`/posts/${newerPost.id}/`}>
+              {newerPost.data.title}
+            </a>
+          </div>
+        )}
+      </div>
+    )}
+    <div>
+      <a class="back-link" href="/">&larr; Back to all articles</a>
+    </div>
+  </nav>
+</BaseLayout>

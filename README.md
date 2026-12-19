@@ -1,43 +1,42 @@
-# Astro Starter Kit: Minimal
+# zzhuang's Blog
 
-```sh
-npm create astro@latest -- --template minimal
-```
+极简静态个人博客，基于 [Astro](https://astro.build/) 构建，使用纯 Vanilla CSS 排版，自动通过 GitHub Actions 部署到 `https://zhuang42.github.io`。
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 日常写作流程
 
-## 🚀 Project Structure
+1. 在 `src/content/posts/` 下新建一个 `.md` 文件（如 `my-new-post.md`）：
 
-Inside of your Astro project, you'll see the following folders and files:
+   ```markdown
+   ---
+   title: 你的文章标题
+   date: 2026-12-20
+   summary: 一句话摘要
+   draft: false
+   ---
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+   正文内容……
+   ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+2. 本地预览（可选）：
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-Any static assets, like images, can be placed in the `public/` directory.
+3. 推送到 `main` 分支即可自动发布：
 
-## 🧞 Commands
+   ```bash
+   git add .
+   git commit -m "post: add my new post"
+   git push
+   ```
 
-All commands are run from the root of the project, from a terminal:
+## 自定义配置
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- 站点名称、简介、GitHub 链接：`src/site.ts`
+- 关于页面：`src/pages/about.astro`
+- 全局排版与配色：`src/styles/main.css`
+- 日后绑定独立域名（例如 `zzhuang.dev`）：
+  1. 修改 `astro.config.mjs` 和 `src/site.ts` 中的站点 URL。
+  2. 在 GitHub 仓库 **Settings → Pages → Custom domain** 中填入自定义域名，并在域名 DNS 处解析至 `zhuang42.github.io`。
